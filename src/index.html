@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GOOMU · Hook into Elysium</title>
+<meta name="description" content="GOOMU is a mule with a gladiator's helm and a live market board for Elysium. Watch the busiest pools, and see the contract address the moment it is stated.">
+<link rel="icon" type="image/svg+xml" sizes="32x32" href="favicon.svg">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.className = "js";</script>
+</head>
+<body>
+<canvas id="mesh" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<div class="rail" aria-label="Sections"><a href="#top" data-s="top">01</a><a href="#facts" data-s="facts">02</a><a href="#how" data-s="how">03</a><a href="#reading" data-s="reading">04</a><a href="#board" data-s="board">05</a><a href="#token" data-s="token">06</a></div>
+<div class="progress" aria-hidden="true"><i id="prog"></i></div>
+
+<header class="top" id="hdr">
+  <div class="bar">
+    <a class="mark" href="#top" aria-label="GOOMU, back to top"><img src="brand/logo-wordmark.png" alt="GOOMU" width="720" height="117"></a>
+    <nav aria-label="Sections"><a href="#facts">Facts</a><a href="#how">Board</a><a href="#reading">Reading</a><a href="#board">Market</a><a href="#token">Token</a></nav>
+    <div class="social" id="social">
+      <span class="soc inert" data-soc="x" role="img" aria-label="X, not stated yet" aria-disabled="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>
+      <span class="soc inert" data-soc="github" role="img" aria-label="GitHub, not stated yet" aria-disabled="true"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></span>
+    </div>
+  </div>
+  <div class="ca-wrap">
+    <button type="button" class="ca-slot" data-ca disabled aria-disabled="true" aria-label="Contract address, not stated yet">
+      <span class="k">Contract</span>
+      <code class="addr wait" data-ca-text>Not stated yet</code>
+      <span class="act" data-ca-act>Copy</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <div class="stage" aria-hidden="true">
+      <div class="layer grid" data-depth="0.35"></div>
+      <img class="layer mule" data-depth="0.8" src="assets/hero-mule.jpg" alt="" width="720" height="735">
+    </div>
+    <div class="copy hero-copy">
+      <img class="hero-logo r" src="brand/logo-mark.png" alt="GOOMU logo" width="256" height="256">
+      <div class="live r"><span class="dot"></span>Elysium board online</div>
+      <div class="eyebrow r">GOOMU <i>/</i> Elysium <i>/</i> HYPE</div>
+      <h1 class="r"><span class="ln">Hook into Elysium.</span><span class="ln"><em>Trade beyond limits.</em></span></h1>
+      <p class="lede r">A stubborn mule in a gladiator's helm, dragging the crowd's gaze across Elysium while the numbers shift beneath its hooves.</p>
+      <div class="tiles r">
+        <div class="tile spot hl"><b>Board<i>LIVE</i></b><span>Ten seats ranked by day volume, streamed from the chain's busiest markets. Seat one is reserved for GOOMU.</span></div>
+        <div class="tile spot"><b>Seat one</b><span>Pinned above the field. A brand tile holds the spot until an address exists.</span></div>
+        <div class="tile spot"><b>Address</b><span>Stated once, shown whole at the very top, copied by tapping.</span></div>
+        <div class="tile spot"><b>Chain</b><span>Elysium, id 99901, fuelled by HYPE.</span></div>
+        <div class="tile spot"><b>Feed</b><span>Quiet while the tab sleeps, instant when you return.</span></div>
+      </div>
+      <div class="actions r"><a class="btn" href="#board">Open the board</a><a class="btn ghost" href="#facts">See the facts</a></div>
+    </div>
+  </section>
+
+  <section class="right" id="facts">
+    <div class="numeral" aria-hidden="true">02</div>
+    <div class="copy">
+      <div class="eyebrow r">02 <i>/</i> Facts</div>
+      <h2 class="r">Every claim carries a status. <em>Nothing gets guessed.</em></h2>
+      <p class="lede r">Each fact below is stated, absent or unconfirmed. Anything not stated stays dark and unclickable until someone supplies it.</p>
+      <div class="rules r" id="facts-list" aria-live="polite"></div>
+      <p class="note r">Each link comes out of a saved URL. Nothing saved, nothing clickable.</p>
+    </div>
+  </section>
+
+  <div class="marquee" aria-label="Live ticker"><div class="track" id="ticker"></div></div>
+
+  <section id="how">
+    <div class="numeral" aria-hidden="true">03</div>
+    <div class="copy">
+      <div class="eyebrow r">03 <i>/</i> Board</div>
+      <h2 class="r">One feed, ranked by volume, <em>refreshed every minute.</em></h2>
+      <div class="steps r">
+        <div><p><b>Fetch the loudest pools.</b><span>GeckoTerminal supplies its trending roster, network by network.</span></p></div>
+        <div><p><b>Trim to ten.</b><span>Sorted by day volume, highest first.</span></p></div>
+        <div><p><b>Reserve seat one.</b><span>GOOMU takes the first slot. DexScreener supplies its numbers after an address is stated.</span></p></div>
+        <div><p><b>Fail soft.</b><span>If a source stumbles, the last good numbers stay on screen while the board retries with growing gaps.</span></p></div>
+      </div>
+      <p class="note r">The ticker above reads from the same list as the board below.</p>
+    </div>
+  </section>
+
+  <section class="right" id="reading">
+    <div class="numeral" aria-hidden="true">04</div>
+    <div class="copy">
+      <div class="eyebrow r">04 <i>/</i> Reading a row</div>
+      <h2 class="r">Five numbers per token. <em>No decoration.</em></h2>
+      <div class="rules r">
+        <div><span>Price</span><span>Latest quote in dollars.</span></div>
+        <div><span>Move</span><span>Change across the last day, green when up, red when down.</span></div>
+        <div><span>Volume</span><span>Dollars traded across the last day.</span></div>
+        <div><span>Liquidity</span><span>Dollars parked in reserve, ready to absorb a trade.</span></div>
+        <div><span>Tile</span><span>The token's own logo, or its first letter when none loads.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="board" class="boardsec">
+    <div class="numeral" aria-hidden="true">05</div>
+    <div class="board-wrap">
+      <div class="eyebrow r">05 <i>/</i> Market board
+        <span class="live inline" id="board-pill"><span class="dot"></span><em id="board-pill-text">Connecting</em></span>
+      </div>
+      <h2 class="r">The busiest pools, <em>right now.</em></h2>
+      <div class="cycle-track r" aria-hidden="true"><i></i></div>
+      <div class="board r" role="table" aria-label="Market board">
+        <div class="brow head" role="row"><span role="columnheader">#</span><span role="columnheader">Token</span><span role="columnheader" class="num">Price</span><span role="columnheader" class="num">24h</span><span role="columnheader" class="num">Volume 24h</span><span role="columnheader" class="num">Liquidity</span></div>
+        <div id="own-slot"></div>
+        <div id="rows"></div>
+      </div>
+      <p class="note r" id="board-note">Numbers courtesy of GeckoTerminal. Slot one tracks DexScreener after an address appears. Not financial advice.</p>
+    </div>
+  </section>
+
+  <section class="right" id="token">
+    <div class="numeral" aria-hidden="true">06</div>
+    <div class="copy token">
+      <div class="eyebrow r">06 <i>/</i> Token</div>
+      <h2 class="r">One address. <em>Shown once, shown whole.</em></h2>
+      <p class="lede r">Once an address appears, the strip above fills itself in and slot one flips to live figures.</p>
+      <button type="button" class="ca-slot inline r" data-ca disabled aria-disabled="true" aria-label="Contract address, not stated yet">
+        <span class="k">Contract</span>
+        <code class="addr wait" data-ca-text>Not stated yet</code>
+        <span class="act" data-ca-act>Copy</span>
+      </button>
+      <div class="rules r">
+        <div><span>Supply</span><span>To be announced.</span></div>
+        <div><span>Fees</span><span>To be announced.</span></div>
+        <div><span>Depth</span><span>To be announced.</span></div>
+        <div><span>Team</span><span>To be announced.</span></div>
+      </div>
+      <div class="steps ladder r">
+        <div><p><b>Phase one: the board.</b><span>Live market feed, brand tile in seat one.</span></p></div>
+        <div><p><b>Phase two: the address.</b><span>Contract stated, seat one goes live.</span></p></div>
+        <div><p><b>Phase three: the crowd.</b><span>Community channels open as they are stated.</span></p></div>
+        <div><p><b>Phase four: the road.</b><span>Roadmap widens with what the board teaches us.</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="build" class="closing">
+    <div class="copy">
+      <div class="eyebrow r">Stay close</div>
+      <h2 class="r">Watch the board closely. <em>The mule is patient.</em></h2>
+      <div class="actions r"><a class="btn" href="#board">Revisit the board</a><a class="btn ghost" href="#top">Top of page</a></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot"><span>GOOMU · goomu.xyz</span><span>Market numbers come from GeckoTerminal and DexScreener. Informational only.</span></div>
+</footer>
+
+<script src="register.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/market.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

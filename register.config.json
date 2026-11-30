@@ -1,0 +1,7 @@
+{
+  "chain": { "state": "stated", "name": "Elysium", "id": 99901, "idHex": "0x1863d", "currency": "HYPE", "rpc": "https://rpc.elysium.kinetiq.xyz", "explorer": "https://explorer.elysium.kinetiq.xyz" },
+  "ca": { "state": "absent", "value": null },
+  "x": { "state": "stated", "url": "https://x.com/Untrace_cash" },
+  "github": { "state": "absent", "url": null },
+  "market": { "state": "stated", "url": "https://api.geckoterminal.com/api/v2/networks/elysium/trending_pools?include=base_token", "own": "https://api.dexscreener.com/token-pairs/v1/elysium/" }
+}

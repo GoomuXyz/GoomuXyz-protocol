@@ -1,0 +1,12 @@
+{
+  "name": "goomu",
+  "version": "0.1.0",
+  "description": "GOOMU: live market board for Elysium.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build.mjs && node scripts/verify.mjs",
+    "serve": "node scripts/serve.mjs"
+  }
+}
